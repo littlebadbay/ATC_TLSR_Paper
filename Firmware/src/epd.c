@@ -296,11 +296,19 @@ _attribute_ram_code_ void epd_display(uint32_t time_is, uint16_t battery_mv, int
     sprintf(buff, "%s", BLE_conn_string[ble_get_connected()]);
     obdWriteStringCustom(&obd, (GFXfont *)&Dialog_plain_16, 232, 20, (char *)buff, 1);
     sprintf(buff, "%02d:%02d", ((time_is / 60) / 60) % 24, (time_is / 60) % 60);
-    obdWriteStringCustom(&obd, (GFXfont *)&DSEG14_Classic_Mini_Regular_40, 50, 65, (char *)buff, 1);
-    sprintf(buff, "%d'C", EPD_read_temp());
-    obdWriteStringCustom(&obd, (GFXfont *)&Special_Elite_Regular_30, 10, 95, (char *)buff, 1);
-    sprintf(buff, "Battery %dmV", battery_mv);
-    obdWriteStringCustom(&obd, (GFXfont *)&Dialog_plain_16, 10, 120, (char *)buff, 1);
+    obdWriteStringCustom(&obd, (GFXfont *)&Roboto_Black_80, 5, 85, (char *)buff, 1);
+    sprintf(buff, "%dC", EPD_read_temp());
+    obdWriteStringCustom(&obd, (GFXfont *)&font30, 10, 120, (char *)buff, 1);
+
+    // Battery icon
+    obdRectangle(&obd, 200, 5, 240, 20, 1, 1);
+    obdRectangle(&obd, 240, 10, 245, 15, 1, 1);
+    uint8_t battery_level = get_battery_level(battery_mv);
+    if(battery_level > 100) battery_level = 100;
+    uint8_t battery_bar_width = (battery_level / 100.0f) * 38;
+    obdFillRectangle(&obd, 201, 6, 201 + battery_bar_width, 19, 1);
+
+
     FixBuffer(epd_temp, epd_buffer, resolution_w, resolution_h);
     EPD_Display(epd_buffer, resolution_w * resolution_h / 8, full_or_partial);
 }

@@ -1,4 +1,4 @@
-Firmware/out/*
+Firmware/out/
 Firmware/tc32_linux
 Firmware/tc32_windows
 flashing
